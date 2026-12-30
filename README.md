@@ -1,91 +1,32 @@
-<div align="center">
+# Ayyappa Makireddi
 
-# Hi, I'm Ayyappa Makireddi 👋
+**Robotics · 3D perception · Embedded systems**
 
-### Electrical Systems Engineering · Robotics · Embedded Systems · Software Development
+I write C++ software for ROS 2. My recent work focuses on two questions: where is an object I can see in a camera image, and why do two LiDAR scans of the same room sometimes disagree?
 
-**M.Sc. Electrical Systems Engineering** · Paderborn University, Germany  
-**Specialization:** Signals and Information Processing
+I'm pursuing an M.Sc. in Electrical Systems Engineering at Paderborn University in Germany, specializing in Signals and Information Processing.
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ayyappa-makireddi-8a940226b)
-[![GitHub](https://img.shields.io/badge/GitHub-ayyappamakireddi3-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/ayyappamakireddi3)
+**Open to working student (Werkstudent) roles, internships and collaborations** in robotics and embedded software. [Connect on LinkedIn ↗](https://www.linkedin.com/in/ayyappa-makireddi-8a940226b)
 
-![Animated divider](https://capsule-render.vercel.app/api?type=waving&animation=fadeIn&color=gradient&height=3&section=header)
+## [Finding objects in 3D with SAM3 and LiDAR](https://github.com/ayyappamakireddi3/3D-Object-Detection-using-Camera-LiDAR-Fusion-and-SAM3)
 
-</div>
+[![Four chairs segmented in a camera image alongside their selected 3D LiDAR points](https://raw.githubusercontent.com/ayyappamakireddi3/3D-Object-Detection-using-Camera-LiDAR-Fusion-and-SAM3/main/docs/images/chairs.png)](https://github.com/ayyappamakireddi3/3D-Object-Detection-using-Camera-LiDAR-Fusion-and-SAM3#experimental-results)
 
-## About me
+*Four chairs, one camera frame. The points on the right are the LiDAR returns selected by the masks on the left.*
 
-I'm a master's student interested in **robotics, autonomous systems, computer vision, sensor fusion, and embedded software**. I enjoy connecting theoretical signal processing with practical engineering challenges, particularly in ROS 2 and 3D perception.
+I wanted a separate position for each chair, even when they were side by side. My fusion node projects LiDAR points into the image and groups them by instance mask. It filters each group, then publishes a centroid and a 3D bounding box in the LiDAR frame.
 
-- 🔭 Currently working on **LiDAR–camera perception and LiDAR motor calibration** in a university robotics project
-- 🌱 Building my skills in **C++, Python, ROS 2, and software engineering**
-- 🤝 Open to **working student (Werkstudent) roles, internships, and engineering collaborations**
-- 📍 Based in **Paderborn, Germany**
+[Source code](https://github.com/ayyappamakireddi3/3D-Object-Detection-using-Camera-LiDAR-Fusion-and-SAM3/tree/main/src) · [More examples](https://github.com/ayyappamakireddi3/3D-Object-Detection-using-Camera-LiDAR-Fusion-and-SAM3#experimental-results) · [Build and launch](https://github.com/ayyappamakireddi3/3D-Object-Detection-using-Camera-LiDAR-Fusion-and-SAM3#build-and-launch)
 
-## Technical toolkit
+## [Estimating LiDAR motor delay with ICP](https://github.com/ayyappamakireddi3/ROS2-LiDAR-Motor-Calibration)
 
-**Programming & development**
+When a rotating LiDAR scans past the same edge in opposite directions, a timing offset can make the edge appear twice. I use Iterative Closest Point (ICP) to align the two sweeps, then estimate the delay from the relative roll and the configured motor speed.
 
-![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-![CMake](https://img.shields.io/badge/CMake-064F8C?style=flat-square&logo=cmake&logoColor=white)
+One detail matters when reading the logs. The time ICP takes to run is separate from the motor delay. The node reports the latter as `t_offset` in milliseconds.
 
-**Robotics, perception & engineering**
+[Source code](https://github.com/ayyappamakireddi3/ROS2-LiDAR-Motor-Calibration/blob/main/src/laser_motor_calibration_ros2/src/laser_motor_calibration.cpp) · [Before and after alignment](https://github.com/ayyappamakireddi3/ROS2-LiDAR-Motor-Calibration#experimental-results) · [Run the calibration](https://github.com/ayyappamakireddi3/ROS2-LiDAR-Motor-Calibration#installation-and-execution)
 
-![ROS 2](https://img.shields.io/badge/ROS_2-22314E?style=flat-square&logo=ros&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
-![LaTeX](https://img.shields.io/badge/LaTeX-008080?style=flat-square&logo=latex&logoColor=white)
+## Tools I use
 
-Point Cloud Library (PCL) · Iterative Closest Point (ICP) · Sensor Fusion · 3D Point Clouds · Image Segmentation · Technical Documentation
-
-## Selected engineering work
-
-### Semantic LiDAR–Camera Fusion with SAM3
-
-A ROS 2 perception pipeline that associates image segmentation masks with LiDAR points to support semantic understanding of 3D scenes.
-
-- Projecting LiDAR geometry into camera coordinates
-- Associating segmentation masks with 3D points
-- Producing semantically labeled point clouds
-- Applying point-cloud filtering and clustering
-- Publishing object detections and perception outputs in ROS 2
-
-**Stack:** C++ · ROS 2 Jazzy · OpenCV · PCL · SAM3
-
-### LiDAR Motor Calibration with ICP
-
-Calibration work for a rotating LiDAR sensor using registration of consecutive point-cloud sweeps.
-
-- Registering point clouds using Iterative Closest Point
-- Estimating angular alignment and timing offsets
-- Measuring motor speed across sweep directions
-- Averaging directional measurements to improve stability
-
-**Stack:** C++ · ROS 2 · PCL · ICP
-
-> These are descriptions of university project work, not links to public source code. Code and internal materials have not been published here.
-
-## GitHub activity
-
-<div align="center">
-
-![GitHub stats](https://github-readme-stats.vercel.app/api?username=ayyappamakireddi3&show_icons=true&hide_border=true&theme=github_dark)
-
-![Top languages](https://github-readme-stats.vercel.app/api/top-langs/?username=ayyappamakireddi3&layout=compact&hide_border=true&theme=github_dark)
-
-</div>
-
-<sub>Statistics are generated by a third-party service and may be unavailable or incomplete, especially for private repositories.</sub>
-
-## What I'm exploring
-
-Robotic perception · Embedded systems · C++ software development · Computer vision · Sensor fusion · Autonomous systems
-
-## Connect
-
-I'm interested in practical engineering work, learning from experienced teams, and contributing to meaningful projects.
-
-**[LinkedIn](https://www.linkedin.com/in/ayyappa-makireddi-8a940226b)** · **[GitHub](https://github.com/ayyappamakireddi3)**
+- **Robotics and perception** — ROS 2 Jazzy, OpenCV, Point Cloud Library (PCL), Eigen
+- **Development** — C++, Python, Linux, Git, CMake
